@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'OpenMono Kinky'; src: url('/fonts/openmono-kinky-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'OpenMono Kinky'; src: url('/fonts/openmono-kinky-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'OpenMono Kinky'; src: url('/fonts/openmono-kinky-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'OpenMono Kinky Condensed'; src: url('/fonts/openmono-kinky-CondensedMedium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+@theme {
+	--font-mono: 'OpenMono Kinky', ui-monospace, 'DejaVu Sans Mono', monospace;
+	--font-head: 'OpenMono Kinky Condensed', 'OpenMono Kinky', ui-monospace, monospace;
+	--color-soil: #0b0b0b;
+	--color-pit: #161513;
+	--color-skin: #f1efec;
+	--color-dust: #a19e9a;
+	--color-stone: #7d7a76;
+	--color-crust: #3b3937;
+	--color-red: #dc2626;
+	--color-ember: #ff4d47;
+	--color-straw: #d8c48f;
+}
+
+@layer base {
+	html { background: var(--color-soil); color-scheme: dark; scrollbar-color: var(--color-crust) var(--color-soil); }
+	body { font-family: var(--font-mono); font-size: 15.5px; line-height: 1.65; color: var(--color-skin); overflow-x: clip; }
+	::selection { background: var(--color-red); color: var(--color-soil); }
+	:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; }
+	button { cursor: pointer; }
+	h2 { font-family: var(--font-head); font-size: 20px; font-weight: 500; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; }
+}
+
+@utility stamp {
+	position: relative;
+	z-index: 0;
+	display: inline-block;
+	padding: 0 0.32em;
+	line-height: 1.35;
+	font-size: 0.94em;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--color-soil);
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--color-red);
+		filter: url(#ink-a);
+	}
+	&:nth-of-type(even)::before { filter: url(#ink-b); }
+}
+
+@utility link {
+	color: var(--color-ember);
+	&:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* Two-column section: the claim on the left, the thing itself on the right. */
+@utility band {
+	display: grid;
+	gap: 28px 48px;
+	padding-block: clamp(44px, 6vw, 76px);
+	@media (width >= 64rem) { grid-template-columns: 270px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after { transition: none !important; animation: none !important; }
+}

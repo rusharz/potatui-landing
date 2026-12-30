@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Backdrop from '#lib/Backdrop.svelte';
 	import Bench from '#lib/Bench.svelte';
 	import Install from '#lib/Install.svelte';
 	import Mini from '#lib/Mini.svelte';
@@ -43,6 +44,8 @@
 	{/each}
 </svg>
 
+<div class="relative isolate">
+<Backdrop />
 <div class="mx-auto max-w-[1248px] px-6">
 	<nav class="flex justify-end gap-6 pt-6 text-dust" aria-label="Project">
 		<a class="hover:text-skin" href="{repo}#readme">docs</a>
@@ -66,6 +69,12 @@
 				<div class="order-1 mx-auto w-full max-w-[260px] lg:order-2 lg:max-w-none"><Potato /></div>
 			</div>
 			<div class="mt-9"><Install /></div>
+			<a class="star mt-7" href={repo}>
+				<svg viewBox="0 0 11 11" width="22" height="22" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+					<path d="M5 0h1v2h1v2h4v1h-1v1h-1v1h-1v2h1v2h-2v-1h-1v-1h-1v1h-1v1h-2v-2h1v-2h-1v-1h-1v-1h-1v-1h4v-2h1z" />
+				</svg>
+				Star on GitHub
+			</a>
 			<p class="mt-6 text-dust">64-bit Linux on Intel or AMD. no builds for macOS, Windows or ARM yet.</p>
 		</header>
 
@@ -136,3 +145,11 @@
 		<p>found a bug? <a class="link" href="{repo}/issues">open an issue</a></p>
 	</footer>
 </div>
+</div>
+
+<style>
+	.star { position: relative; z-index: 0; display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; font-weight: 700; color: var(--color-soil); }
+	.star::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--color-red); filter: url(#ink-a); transition: background-color 0.15s; }
+	.star:hover::before { background: var(--color-ember); }
+	.star:active { translate: 0 1px; }
+</style>

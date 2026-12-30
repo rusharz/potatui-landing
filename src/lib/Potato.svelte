@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { BAYER } from './dither';
 
 	// The logo's potato as a solid: two lumps blended together, ray-marched into a small
 	// canvas and reduced to the logo's few greys and reds with an ordered dither.
@@ -9,7 +10,6 @@
 	let canvas: HTMLCanvasElement;
 	let grab: (e: PointerEvent) => void = () => {};
 
-	const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16);
 	const GREYS: V[] = [[40, 40, 40], [74, 74, 74], [128, 128, 128], [163, 163, 163], [222, 222, 222]];
 
 	function body(x: number, y: number, z: number): number {

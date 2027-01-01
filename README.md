@@ -1,6 +1,6 @@
 # potatui landing
 
-The landing page for [potatui](https://github.com/rezzadtyp/potatui). SvelteKit, prerendered to static files, with Tailwind.
+The landing page for [potatui](https://github.com/rusharz/potatui). SvelteKit, prerendered to static files, with Tailwind.
 
 ```sh
 pnpm install

@@ -2,12 +2,12 @@
 	import Copy from './Copy.svelte';
 	import Tabs from './Tabs.svelte';
 
-	const url = 'https://raw.githubusercontent.com/rezzadtyp/potatui/main/install.sh';
+	const url = 'https://raw.githubusercontent.com/rusharz/potatui/main/install.sh';
 	const ways: Record<string, { lines: string[]; note: string }> = {
 		install: { lines: [`curl -fsSL ${url} | bash`], note: 'goes in ~/.local/bin, without sudo. run it again to update.' },
 		uninstall: { lines: [`curl -fsSL ${url} | bash -s -- --uninstall`], note: 'keeps your settings and extensions in ~/.config/potatui.' },
 		'from source': {
-			lines: ['git clone https://github.com/rezzadtyp/potatui.git', 'cd potatui', 'blood build -o ./potatui'],
+			lines: ['git clone https://github.com/rusharz/potatui.git', 'cd potatui', 'blood build -o ./potatui'],
 			note: 'needs Git, Clang 16 or newer, and Blood 0.0.26.'
 		}
 	};

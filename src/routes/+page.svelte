@@ -7,7 +7,7 @@
 	import ThemePicker from '#lib/ThemePicker.svelte';
 	import Wordmark from '#lib/Wordmark.svelte';
 
-	const repo = 'https://github.com/rezzadtyp/potatui';
+	const repo = 'https://github.com/rusharz/potatui';
 	const title = 'potatui: a mouse-first code editor for the terminal';
 	const description = 'Click, drag, scroll and right-click as you would in a desktop editor, with the shortcuts you already know. About 8 MB of memory. Works with Zed extensions.';
 

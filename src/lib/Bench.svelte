@@ -56,7 +56,7 @@
 <p class="mt-6 max-w-[76ch] text-dust">
 	lower is better. medians on a 2013 laptop processor (Core i5-4300U), potatui 0.1.0 in kitty against Zed 1.33.0. kitty is counted in potatui's numbers.
 	Zed builds a full syntax tree and potatui's built-in colouring doesn't, so Zed is doing more work.
-	<a class="link" href="https://github.com/rezzadtyp/potatui/blob/main/bench/README.md">method and limits</a>
+	<a class="link" href="https://github.com/rusharz/potatui/blob/main/bench/README.md">method and limits</a>
 </p>
 
 <style>
